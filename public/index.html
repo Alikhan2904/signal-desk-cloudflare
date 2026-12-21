@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fictional SaaS support-triage demo built on Cloudflare Workers.">
+  <title>Signal Desk — SaaS support triage</title>
+  <link rel="stylesheet" href="/desk.css"><script type="module" src="/desk.js"></script>
+</head>
+<body>
+  <a class="skip" href="#composer">Skip to case composer</a>
+  <header class="top">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9"/><path d="m6 17 5 0 3-8 4 14 3-6h5"/></svg><span>Signal Desk<small>SAAS SUPPORT LAB</small></span></div>
+    <div class="top-actions"><span id="mode" class="mode">Loading session</span><button id="clear" type="button" disabled>New case</button></div>
+  </header>
+  <main class="workspace">
+    <div class="headline"><div class="eyebrow">TRIAGE WORKSPACE</div><h1>From first report<br>to next step.</h1><p>Describe a fictional customer issue. Signal Desk turns it into a triage note your team can act on without sending anything.</p></div>
+    <div class="panels">
+      <section class="panel chat" aria-labelledby="chat-title">
+        <header class="panel-head"><div><span class="meta">01 · INTAKE</span><h2 id="chat-title">Case conversation</h2></div><span class="mini-label">24h session memory</span></header>
+        <div id="messages" class="messages" role="log" aria-live="polite" aria-relevant="additions">
+          <p id="intro" class="intro">Start with what happened, who it affected, and any fictional reference you have.</p>
+        </div>
+        <div id="examples" class="examples">
+          <button type="button" data-example="A fictional customer at Acme Demo was billed twice on invoice INV-1042.">Duplicate invoice</button>
+          <button type="button" data-example="Our fictional endpoint returned HTTP 429 for webhook delivery DL-024. It failed twice.">Webhook 429</button>
+          <button type="button" data-example="Every workspace at fictional Acme Demo is blocked from signing in through company SSO.">SSO interruption</button>
+        </div>
+        <form id="composer">
+          <label for="text">Case details</label>
+          <textarea id="text" name="text" rows="3" maxlength="1200" placeholder="Describe a fictional support request…" required></textarea>
+          <div class="submit-row"><span>Use fictional details only.</span><button id="send" type="submit" disabled>Analyze case <span aria-hidden="true">↗</span></button></div>
+          <p id="error" role="alert" hidden></p>
+        </form>
+      </section>
+      <aside class="panel handoff" aria-labelledby="handoff-title">
+        <header class="panel-head"><div><span class="meta">02 · HANDOFF</span><h2 id="handoff-title">Triage note</h2></div></header>
+        <div id="handoff-empty" class="empty">
+          <svg aria-hidden="true" viewBox="0 0 36 36" fill="none"><rect x="6" y="7" width="24" height="22" rx="5"/><path d="M12 14h12m-12 4h9m-9 4h6"/></svg>
+          <p>Your latest note appears here.</p><span>Includes suggested routing, priority and what to ask next.</span>
+        </div>
+        <div id="note" class="note" hidden aria-live="polite">
+          <div class="badge-row"><span id="priority" class="priority"></span><span id="category" class="category"></span></div>
+          <h3>Case summary</h3><p id="summary"></p>
+          <h3>Suggested routing</h3><p id="route"></p>
+          <h3>Next step</h3><p id="next"></p>
+          <div id="question-group"><h3>Follow-up to ask</h3><p id="question"></p></div>
+          <p id="provenance" class="provenance"></p>
+        </div>
+      </aside>
+    </div>
+    <footer>Demo only. No account lookup, ticket creation, customer messages or production data.</footer>
+  </main>
+</body>
+</html>
