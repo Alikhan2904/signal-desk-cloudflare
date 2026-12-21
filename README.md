@@ -53,7 +53,7 @@ These steps are intentionally **not performed** as part of this prototype delive
 - If you decide to deploy, use a Cloudflare zone you control. Prepare an authenticated reviewer route, verify Access requirements for the chosen route and protect it **before** exposing model inference. As supplied, the production config disables workers.dev and preview URLs and defines no public route. After you add your approved route, only you should run `npx wrangler deploy --config wrangler.jsonc`.
 - Before any shared production-like exposure, add authenticated tenant identities, access controls, request and model spend limits independent of session cookies, operational monitoring, and an appropriate policy for stored text, inference handling and backups. A 24-hour purge applies to active object storage; it is not a promise about platform backups or model retention.
 
-Cloudflare's application asks for a GitHub repo URL. Nothing has been published and there is no repo URL yet. Review the source, run the demo, make any changes you want, and decide what to share. If you share it, include the prompt history and disclose that the initial implementation was AI-assisted.
+This repository contains the source and local demo for Signal Desk. No hosted deployment is configured. The initial implementation was AI-assisted; see [PROMPT_HISTORY.md](PROMPT_HISTORY.md) for the development prompts and disclosure.
 
 ## Cloudflare references
 
