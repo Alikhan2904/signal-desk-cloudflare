@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dry-run/
+.dev.vars*
+.env*
+.DS_Store
+.browsers/
+.browser-tools/
+.wrangler-runtime-test.log
+__pycache__/
