@@ -37,21 +37,30 @@ function systemScope(s) {
 export function summarizeFixture(history, current) {
   const previous = history.filter(x=>x.role==="user").at(-1)?.content ?? "";
   const combined = previous + "\n" + current;
-  const category = /webhook|delivery ID|HTTP\s*(?:429|401)|status 429/i.test(combined) ? "WEBHOOK"
-    : /invoic|bill(?:ed|ing)|duplicate charge|refund/i.test(combined) ? "BILLING"
-    : /sso|sign[ -]?in|log[ -]?in|invite|okta/i.test(combined) ? "AUTH"
-    : /down|outage|unavailable|5\d\d|production-wide/i.test(combined) ? "OUTAGE" : "OTHER";
+  const detect = s => /webhook|delivery ID|HTTP\s*(?:429|401)|status 429/i.test(s) ? "WEBHOOK"
+    : /invoic|bill(?:ed|ing)|duplicate charge|refund/i.test(s) ? "BILLING"
+    : /sso|sign[ -]?in|log[ -]?in|invite|okta/i.test(s) ? "AUTH"
+    : /down|outage|unavailable|5\d\d|production-wide/i.test(s) ? "OUTAGE" : null;
+  const category = detect(current) ?? detect(previous) ?? "OTHER";
   const scoped = systemScope(current) || (!/\b(only one|single affected|only my|one workspace only|not multiple|resolved|no longer)\b/i.test(current) && systemScope(previous));
   const priority = scoped ? "P1" : /fail|blocked|can't|cannot|repeated|twice|duplicate|\b429\b/i.test(combined) ? "P2" : "P3";
   const past = previous ? " Includes prior case context." : "";
+  const timeKnown = /\b\d{1,2}:\d{2}\s*(?:UTC|Z)\b/i.test(combined);
+  const statusKnown = /\b(?:HTTP|status)\s*[1-5]\d\d\b/i.test(combined);
+  const webhookQuestion = timeKnown && statusKnown ? "Is the latest retry succeeding, or is it still failing?"
+    : timeKnown ? "What HTTP status did the delivery report?"
+    : statusKnown ? "What UTC time did the delivery fail?"
+    : "What UTC time and HTTP status did the delivery report?";
   const options = {
-    WEBHOOK: ["Check the fictional delivery record against the timeout and retry playbook.","What UTC time and HTTP status did the delivery report?"],
+    WEBHOOK: ["Check the fictional delivery record against the timeout and retry playbook.",webhookQuestion],
     AUTH: ["Identify the affected sign-in path before routing to Identity.","Is this company SSO, an invite link, or password sign-in?"],
     BILLING: ["Compare the fictional invoice to the billing event before routing.","What synthetic invoice ID and billing date should Billing check?"],
     OUTAGE: ["Confirm the footprint before escalating to Operations.","How many synthetic workspaces are affected, and when did it start?"],
     OTHER: ["Collect the expected behavior before assigning this case.","What did you expect to happen, and what happened instead?"]
   };
-  return shape({category,priority,summary:"Reported " + RUNBOOK[category].label.toLowerCase() + " issue: " + current.slice(0,105) + "." + past,
+  const excerpt = current.length > 105 ? current.slice(0,105).trimEnd()+"…"
+    : /[.!?]$/.test(current) ? current : current+".";
+  return shape({category,priority,summary:"Reported " + RUNBOOK[category].label.toLowerCase() + " issue: " + excerpt + past,
     nextStep:options[category][0], question:options[category][1]},history,current);
 }
 

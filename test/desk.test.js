@@ -130,3 +130,12 @@ test("a session has a finite turn budget", async()=>{
   for(let i=0;i<20;i++)assert.equal((await post(env,sid,"Fictional issue "+i)).status,200);
   assert.equal((await post(env,sid,"One request too many")).status,429);
 });
+
+test("fixture asks only for missing webhook evidence and avoids double punctuation",async()=>{
+  const history=[{role:"user",content:"HTTP 429 on our fictional webhook."}];
+  const first=await triage({demo:true,messages:history,text:"It happened once."});
+  assert.equal(first.card.question,"What UTC time did the delivery fail?");
+  assert.ok(!first.card.summary.includes(".."));
+  const next=await triage({demo:true,messages:history,text:"It happened at 16:20 UTC."});
+  assert.equal(next.card.question,"Is the latest retry succeeding, or is it still failing?");
+});

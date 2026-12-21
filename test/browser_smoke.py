@@ -30,8 +30,10 @@ with sync_playwright() as p:
     page.reload()
     expect(page.get_by_text("Integrations · RB-03", exact=True)).to_be_visible()
     expect(page.get_by_role("log").get_by_text("Only our test workspace was affected at 16:20 UTC.", exact=False).first).to_be_visible()
+    expect(page.get_by_text("Is the latest retry succeeding, or is it still failing?", exact=True).last).to_be_visible()
     screenshot = os.getenv("SIGNAL_DESK_SCREENSHOT")
     if screenshot:
+        page.locator("#messages").evaluate("node => node.scrollTop = 0")
         page.screenshot(path=Path(screenshot), full_page=True, animations="disabled")
     separate = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     separate.route("**/*", lambda route: route.continue_() if route.request.url.startswith(base + "/") else route.abort())
