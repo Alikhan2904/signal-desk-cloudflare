@@ -1,0 +1,22 @@
+{
+  "name": "signal-desk-api",
+  "main": "signal-worker-bundle.js",
+  "compatibility_date": "2026-02-17",
+  "durable_objects": {"bindings": [
+    {"name":"SESSIONS","class_name":"DeskSession"},
+    {"name":"AI_BUDGET","class_name":"AiBudget"}
+  ]},
+  "migrations": [
+    {"tag":"v1","new_sqlite_classes":["DeskSession"]},
+    {"tag":"v2","new_sqlite_classes":["AiBudget"]}
+  ],
+  "ai": {"binding":"AI","remote":true},
+  "vars": {
+    "DEMO_MODE":"false",
+    "SIGNAL_DESK_SPLIT":"true",
+    "LIVE_AI_ENABLED":"false",
+    "SIGNAL_DESK_SITE_ORIGIN":"https://signal-desk-ali-khan.netlify.app"
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
