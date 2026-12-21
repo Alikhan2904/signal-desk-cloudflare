@@ -1,0 +1,4 @@
+[build]
+  command = "unzip -oq signal-netlify-source.zip"
+  publish = "public"
+  edge_functions = "netlify-api"
